@@ -7,7 +7,7 @@
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'self';" />
-  <title>ExtrasalaryDotcom — Smart Electronics Store</title>
+  <title>ExtrasalaryDotcom Digital &amp; Smart Electronics Store</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -301,11 +301,30 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(94vw, 540px);
-      max-height: 86vh;
+      width: min(94vw, 560px);
+      max-height: 88vh;
       overflow-y: auto;
       border-radius: 14px;
       padding: 18px;
+    }
+    .other-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+    .other-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .other-table td:first-child {
+      color: var(--muted);
+      width: 44%;
+    }
+    .other-table td:last-child {
+      color: var(--dark);
+      font-weight: 600;
     }
     .drawer.open {
       display: flex;
@@ -428,7 +447,9 @@
   </div>
   <p id="detailDesc" style="font-size:13.5px;color:#334155;line-height:1.55;"></p>
   <ul id="detailSpecs" style="font-size:13px;color:#0f172a;padding-left:18px;line-height:1.6;"></ul>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+  <h4 id="detailOtherTitle" style="margin:12px 0 6px;font-size:14px;"></h4>
+  <table class="other-table" id="detailOtherTable"></table>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
     <span id="detailPrice" style="font-size:20px;font-weight:800;"></span>
     <button type="button" class="btn-buy" style="max-width:180px;" id="detailAddBtn">Add to Cart</button>
   </div>
@@ -497,6 +518,163 @@
     const saved = JSON.parse(localStorage.getItem("exsl_hw_cart") || "[]");
     if (Array.isArray(saved)) cart = saved;
   } catch (e) { cart = []; }
+
+  const OTHER_DETAILS_BY_ID = {
+    "led-clock-dual": {
+      en: [
+        ["Compatibility", "Indoor Wall Mount (Home / Shop / Office)"],
+        ["Display Type", "Dual-Color LED (Red + Green)"],
+        ["Power Source", "5V DC Industrial Adapter"],
+        ["Memory Backup", "CR2032 Coin Cell (RTC)"],
+        ["Warranty Type", "Off-Site / Replacement Slip"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Unit"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "इनडोर वॉल माउंट (घर / दुकान / ऑफिस)"],
+        ["डिस्प्ले प्रकार", "डुअल-कलर LED (लाल + हरा)"],
+        ["पावर सोर्स", "5V DC इंडस्ट्रियल अडैप्टर"],
+        ["मेमोरी बैकअप", "CR2032 कॉइन सेल (RTC)"],
+        ["वारंटी प्रकार", "ऑफ़-साइट / रिप्लेसमेंट स्लिप"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 यूनिट"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "led-clock": {
+      en: [
+        ["Compatibility", "Shops, Clinics, Offices & Homes"],
+        ["Display Type", "MAX7219 Red Dot-Matrix LED"],
+        ["Power Source", "5V DC Adapter"],
+        ["Memory Backup", "CR2032 Coin Cell (DS3231 RTC)"],
+        ["Warranty Type", "Repair / Replacement Slip"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Unit"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "दुकान, क्लीनिक, ऑफिस और घर"],
+        ["डिस्प्ले प्रकार", "MAX7219 रेड डॉट-मैट्रिक्स LED"],
+        ["पावर सोर्स", "5V DC अडैप्टर"],
+        ["मेमोरी बैकअप", "CR2032 कॉइन सेल (DS3231 RTC)"],
+        ["वारंटी प्रकार", "रिपेयर / रिप्लेसमेंट स्लिप"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 यूनिट"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "ac-guard": {
+      en: [
+        ["Compatibility", "1.5 Ton AC, Geyser & Heavy Appliances"],
+        ["Load Rating", "16A / 30A (230V AC Mains)"],
+        ["Thermal Cut-Off", "60°C DS18B20 Probe"],
+        ["Installation", "Certified Electrician Recommended"],
+        ["Warranty Type", "Internal Electronics Defect Only"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Unit"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "1.5 Ton AC, गीज़र और हैवी लोड"],
+        ["लोड रेटिंग", "16A / 30A (230V AC मेंस)"],
+        ["थर्मल कट-ऑफ", "60°C DS18B20 प्रोब"],
+        ["इंस्टॉलेशन", "सर्टिफाइड इलेक्ट्रीशियन ज़रूरी"],
+        ["वारंटी प्रकार", "सिर्फ़ इंटरनल इलेक्ट्रॉनिक खराबी"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 यूनिट"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "water-guard": {
+      en: [
+        ["Compatibility", "Rooftop Tank & Ground Motor Panels"],
+        ["Communication", "Wireless 2-Box Controller"],
+        ["Sensor Type", "Brass Flow Sensor + Level Probes"],
+        ["Control Modes", "Auto / Manual + MCB & Contactor"],
+        ["Warranty Type", "Off-Site / Bench Service"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Set (2 Boxes + Sensor)"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "छत की टंकी और नीचे की मोटर पैनल"],
+        ["कनेक्टिविटी", "वायरलेस 2-बॉक्स कंट्रोलर"],
+        ["सेंसर प्रकार", "ब्रास फ्लो सेंसर + लेवल प्रोब"],
+        ["कंट्रोल मोड", "Auto / Manual + MCB व कॉन्टैक्टर"],
+        ["वारंटी प्रकार", "ऑफ़-साइट / बेंच सर्विस"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 सेट (2 बॉक्स + सेंसर)"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "4g-box": {
+      en: [
+        ["Compatibility", "Shop Shutters, Safes & Godowns"],
+        ["Alert System", "4G SIM Call / SMS + 110dB Siren"],
+        ["Power Backup", "Built-in Rechargeable Battery"],
+        ["Enclosure", "Key-Lock Industrial Metal Box"],
+        ["Warranty Type", "Off-Site Service (SIM Excluded)"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Unit"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "दुकान के शटर, तिजोरी और गोदाम"],
+        ["अलर्ट सिस्टम", "4G SIM कॉल / SMS + 110dB सायरन"],
+        ["पावर बैकअप", "इन-बिल्ट रिचार्जेबल बैटरी"],
+        ["बॉडी/बॉक्स", "चाबी-लॉक इंडस्ट्रियल मेटल बॉक्स"],
+        ["वारंटी प्रकार", "ऑफ़-साइट सर्विस (SIM शामिल नहीं)"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 यूनिट"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "solar-cctv": {
+      en: [
+        ["Compatibility", "Farmhouses, Plots & Outdoor Gates"],
+        ["Connectivity", "4G SIM (No Wi-Fi / Mains Needed)"],
+        ["Power Source", "Integrated Solar Panel + Battery"],
+        ["Weather Rating", "Weatherproof Outdoor Housing"],
+        ["Warranty Type", "Off-Site / Replacement Slip"],
+        ["Warranty Period", "1 Year"],
+        ["Net Quantity", "1 Camera + Solar Unit"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "फ़ार्महाउस, प्लॉट और बाहरी गेट"],
+        ["कनेक्टिविटी", "4G SIM (Wi-Fi या तार की ज़रूरत नहीं)"],
+        ["पावर सोर्स", "सोलर पैनल + इन-बिल्ट बैटरी"],
+        ["मौसम सुरक्षा", "वाटरप्रूफ आउटडोर बॉडी"],
+        ["वारंटी प्रकार", "ऑफ़-साइट / रिप्लेसमेंट स्लिप"],
+        ["वारंटी अवधि", "1 साल"],
+        ["नेट मात्रा", "1 कैमरा + सोलर यूनिट"],
+        ["मूल देश", "भारत"]
+      ]
+    },
+    "study-kit": {
+      en: [
+        ["Compatibility", "Students, Makers & DIY Learners"],
+        ["Core Hardware", "ESP32, MAX7219, DS3231 RTC & Wires"],
+        ["Learning Material", "Diagrams, Code Guides & E-Book"],
+        ["Support Mode", "WhatsApp / Telegram Guidance"],
+        ["Warranty Type", "Hardware Components Check on Delivery"],
+        ["Warranty Period", "Replacement / Support Slip"],
+        ["Net Quantity", "1 Kit Bundle"],
+        ["Country of Origin", "India"]
+      ],
+      hi: [
+        ["कम्पैटिबिलिटी", "छात्र, मेकर्स और DIY सीखने वाले"],
+        ["मुख्य हार्डवेयर", "ESP32, MAX7219, DS3231 RTC और वायर"],
+        ["स्टडी मटेरियल", "डायग्राम, कोड गाइड और ई-बुक"],
+        ["सपोर्ट माध्यम", "WhatsApp / Telegram मार्गदर्शन"],
+        ["वारंटी प्रकार", "डिलीवरी पर हार्डवेयर जांच"],
+        ["वारंटी अवधि", "रिप्लेसमेंट / सपोर्ट स्लिप"],
+        ["नेट मात्रा", "1 किट बंडल"],
+        ["मूल देश", "भारत"]
+      ]
+    }
+  };
 
   const catalog = [
     {
@@ -824,6 +1002,15 @@
     imgEl.alt = info.title;
     document.getElementById("detailDesc").textContent = info.desc;
     document.getElementById("detailSpecs").innerHTML = info.specs.map(s => `<li>${esc(s)}</li>`).join("");
+
+    const details = (p.otherDetails && p.otherDetails[lang]) ||
+      (OTHER_DETAILS_BY_ID[p.id] && OTHER_DETAILS_BY_ID[p.id][lang]) || [];
+    document.getElementById("detailOtherTitle").textContent =
+      lang === "en" ? "Other / Additional Details" : "अन्य विवरण (Additional Details)";
+    document.getElementById("detailOtherTable").innerHTML = details
+      .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`)
+      .join("");
+
     document.getElementById("detailPrice").textContent = "₹" + p.price;
     document.getElementById("detailAddBtn").onclick = () => { closeAll(); addToCart(p.id, true); };
     document.getElementById("overlay").classList.add("open");
@@ -983,7 +1170,6 @@
     });
   }
 
-  // Basic anti-inspect / context-menu deterrence
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("keydown", e => {
     if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === "U")) {
