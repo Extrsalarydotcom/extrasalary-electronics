@@ -3,457 +3,851 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExtrasalaryDotcom Store — Smart Electronics & LED Clocks</title>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'self';" />
+  <title>ExtrasalaryDotcom Store — Smart Electronics &amp; Digital LED Clocks</title>
   <style>
     :root {
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --red: #dc2626;
-      --navy: #0f172a;
-      --navy-light: #1e293b;
-      --amber: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #0f172a;
+      --dark: #0f172a;
       --muted: #64748b;
+      --green: #16a34a;
+      --red: #dc2626;
+      --orange: #ea580c;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-
-    /* Header */
-    header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-    .nav-top { max-width: 1200px; margin: auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .logo { font-size: 22px; font-weight: 900; text-decoration: none; color: #fff; letter-spacing: -0.5px; }
-    .logo .g { color: #22c55e; }
-    .logo .r { color: #ef4444; }
-    .search-wrap { flex: 1; min-width: 200px; display: flex; }
-    .search-wrap input {
-      width: 100%; padding: 9px 14px; border: none; border-radius: 8px 0 0 8px;
-      font-size: 14px; outline: none;
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      -webkit-user-select: none;
+      user-select: none;
     }
-    .search-wrap button {
-      background: var(--amber); border: none; padding: 0 16px; font-weight: 700;
-      border-radius: 0 8px 8px 0; cursor: pointer; color: #111;
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
     }
-    .lang-btn {
-      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
-    .cart-btn {
-      background: var(--green); color: #fff; border: none; padding: 9px 16px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    .nav-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .cart-badge { background: #fff; color: var(--navy); border-radius: 999px; padding: 1px 7px; font-size: 12px; font-weight: 800; }
-
-    .nav-sub { background: var(--navy-light); padding: 8px 16px; font-size: 13px; color: #cbd5e1; }
-    .nav-sub-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .nav-sub a { color: #86efac; text-decoration: none; font-weight: 600; }
-
-    /* Banner */
-    .banner {
-      background: linear-gradient(90deg, #0f172a 0%, #14532d 100%);
-      color: #fff; padding: 26px 16px; text-align: center;
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
     }
-    .banner h1 { margin: 0 0 6px; font-size: clamp(22px, 3.5vw, 34px); }
-    .banner p { margin: 0; color: #dcfce7; font-size: 14px; }
-
-    /* Main Container */
-    .container { max-width: 1200px; margin: auto; padding: 20px 16px; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .brand .ex { color: #22c55e; }
+    .brand .dc { color: #ef4444; }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-pill {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-cart {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-bar {
+      max-width: 1200px;
+      margin: 8px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sub-bar a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      text-align: center;
+      padding: 26px 16px;
+      border-bottom: 3px solid var(--green);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 28px); }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .container {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
     .cats { display: flex; gap: 8px; flex-wrap: wrap; }
     .cat-btn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
-      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--dark);
     }
-    .cat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    select.sort-select { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; background: #fff; }
-
-    /* Product Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
+    .cat-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    select#sortSelect {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
     .card {
-      background: var(--card); border-radius: 12px; border: 1px solid var(--border);
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.15s, box-shadow 0.15s;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      transition: transform 0.15s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15,23,42,0.08); }
-    .thumb {
-      height: 165px; background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #fff; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; cursor: pointer; overflow: hidden;
+    .card:hover { transform: translateY(-3px); }
+    .img-wrap {
+      position: relative;
+      height: 195px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
     }
-    .thumb img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
-    .tag {
-      position: relative; z-index: 2; align-self: flex-start; background: var(--red); color: #fff;
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
     }
-    .tag.green { background: var(--green); }
-    .thumb-code { position: relative; z-index: 2; font-family: monospace; font-size: 17px; font-weight: 800; color: #f87171; letter-spacing: 1px; text-align: center; }
-    .thumb-sub { position: relative; z-index: 2; font-size: 11px; color: #cbd5e1; text-align: center; }
-
-    .card-body { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-    .title { font-size: 16px; font-weight: 700; margin: 0 0 6px; cursor: pointer; }
-    .title:hover { color: var(--green-dark); }
-    .rating { font-size: 12px; color: #d97706; font-weight: 700; margin-bottom: 8px; }
-    .desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0 0 12px; }
-    .price-box { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-    .price { font-size: 21px; font-weight: 800; }
-    .mrp { font-size: 13px; color: var(--muted); text-decoration: line-through; }
-    .off { font-size: 12px; color: var(--green); font-weight: 700; }
-
+    .badge.green { background: var(--green); }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      cursor: pointer;
+    }
+    .rating { font-size: 12px; color: #f59e0b; margin-bottom: 6px; font-weight: 700; }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 12px;
+      flex: 1;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .price { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .mrp { font-size: 13px; color: #94a3b8; text-decoration: line-through; }
+    .off { font-size: 11px; font-weight: 700; color: var(--green); }
     .btn-row { display: flex; gap: 8px; }
-    .btn { flex: 1; padding: 9px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; border: none; text-align: center; }
-    .btn-cart { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .btn-buy { background: var(--green); color: #fff; }
-
-    /* Cart Drawer & Checkout Modal */
-    .overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; z-index: 200; }
+    .btn-add {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-buy {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.6);
+      display: none;
+      z-index: 50;
+    }
     .overlay.open { display: block; }
-    .drawer {
-      position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100%;
-      background: #fff; z-index: 210; transition: right 0.25s; display: flex; flex-direction: column;
+    .modal, .drawer {
+      position: fixed;
+      background: #fff;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
-    .drawer.open { right: 0; }
-    .drawer-head { padding: 16px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 10px 0; gap: 10px; }
-    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
-    .qty-ctrl button { width: 26px; height: 26px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .drawer-foot { padding: 16px; border-top: 1px solid var(--border); background: #f8fafc; }
-    .coupon-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .coupon-row input { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; text-transform: uppercase; }
-    .coupon-row button { padding: 8px 12px; background: var(--navy); color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 12px; }
-    .bill-line { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-    .bill-total { font-size: 18px; font-weight: 800; border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 6px; }
-
-    .modal {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      background: #fff; width: 92%; max-width: 460px; border-radius: 12px;
-      padding: 20px; z-index: 220; display: none; max-height: 90vh; overflow-y: auto;
+    .modal.open {
+      display: block;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(94vw, 540px);
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 18px;
     }
-    .modal.open { display: block; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-
-    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 24px 16px; margin-top: 40px; font-size: 13px; line-height: 1.7; }
-    footer a { color: #86efac; text-decoration: none; }
+    .drawer.open {
+      display: flex;
+      flex-direction: column;
+      top: 0;
+      right: 0;
+      width: min(94vw, 390px);
+      height: 100vh;
+      padding: 16px;
+    }
+    .cart-items { flex: 1; overflow-y: auto; margin: 10px 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .qty-btn {
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .form-group { margin-bottom: 8px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .coupon-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .coupon-row input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; }
+    .coupon-row button { background: var(--dark); color: #fff; border: none; border-radius: 7px; padding: 0 12px; cursor: pointer; font-weight: 700; }
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px 14px;
+      margin-top: 32px;
+      font-size: 13px;
+    }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .sec-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #86efac;
+    }
   </style>
 </head>
 <body>
 
 <header>
   <div class="nav-top">
-    <a class="logo" href="#"><span class="g">Extrasalary</span><span class="r">Dotcom</span></a>
-    <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search products (LED Clock, AC Guard, 4G CCTV)..." />
-      <button type="button" id="searchBtn" onclick="applyFilters()">Search</button>
+    <a href="#" class="brand"><span class="ex">Extrasalary</span><span class="dc">Dotcom</span></a>
+    <div class="search-box">
+      <input type="text" id="searchInput" maxlength="60" placeholder="Search LED Clock, AC Guard, 4G Security, CCTV..." oninput="renderProducts()" />
+      <button type="button" onclick="renderProducts()">Search</button>
     </div>
-    <button class="lang-btn" id="langToggle" onclick="toggleLang()">हिंदी</button>
-    <button class="cart-btn" onclick="toggleCart(true)">
-      🛒 <span id="cartLabel">Cart</span> <span class="cart-badge" id="cartCount">0</span>
-    </button>
+    <div class="nav-actions">
+      <button type="button" class="btn-pill" id="langBtn" onclick="toggleLang()">हिंदी</button>
+      <button type="button" class="btn-cart" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    </div>
   </div>
-  <div class="nav-sub">
-    <div class="nav-sub-inner">
-      <span id="subBannerText">📍 Same-Day Dispatch in Surat • 1-Year Warranty Slip • Promo: EXSL100</span>
-      <div>
-        <a href="https://www.exsalary.com" target="_blank" rel="noopener">exsalary.com</a> •
-        <a href="https://whatsapp.com/channel/0029VaA1Tbd8aKvCJoesqD2i" target="_blank" rel="noopener">WhatsApp Channel</a> •
-        <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener">Telegram</a>
-      </div>
+  <div class="sub-bar">
+    <span id="topNotice">Same-Day Dispatch in Surat • 1-Year Warranty Slip • Promo: EXSL100</span>
+    <div>
+      <a href="https://www.exsalary.com" target="_blank" rel="noopener noreferrer">exsalary.com</a> •
+      <a href="https://whatsapp.com/channel/0029Vb7863711ulS26630r2C" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a> •
+      <a href="https://t.me/extrasalarydotcom_official" target="_blank" rel="noopener noreferrer">Telegram</a> •
+      <a href="https://www.youtube.com/@extrasalarydotcom" target="_blank" rel="noopener noreferrer">YouTube</a>
     </div>
   </div>
 </header>
 
-<section class="banner">
-  <h1 id="heroTitle">Smart Electronics &amp; Digital LED Clock Store</h1>
-  <p id="heroSub">Bench-Tested Industrial-Grade Hardware • Add to Cart &amp; Order via WhatsApp or Prepaid Link</p>
+<section class="hero">
+  <h1 id="heroTitle">Smart Electronics &amp; Digital LED Wall Clock Store</h1>
+  <p id="heroSub">Bench-Tested Industrial-Grade Hardware in Surat • Add to Cart &amp; Order via WhatsApp or Prepaid Link</p>
 </section>
 
 <main class="container">
   <div class="toolbar">
     <div class="cats" id="catBar">
-      <button class="cat-btn active" data-cat="all" id="catAll">All Products</button>
-      <button class="cat-btn" data-cat="clock" id="catClock">Digital Clocks</button>
-      <button class="cat-btn" data-cat="power" id="catPower">AC &amp; Motor Guards</button>
-      <button class="cat-btn" data-cat="security" id="catSec">4G Security &amp; CCTV</button>
+      <button type="button" class="cat-btn active" data-cat="all" onclick="setCat('all', this)">All Products (7)</button>
+      <button type="button" class="cat-btn" data-cat="clocks" onclick="setCat('clocks', this)">LED Wall Clocks</button>
+      <button type="button" class="cat-btn" data-cat="guards" onclick="setCat('guards', this)">AC &amp; Motor Guards</button>
+      <button type="button" class="cat-btn" data-cat="security" onclick="setCat('security', this)">4G Security &amp; CCTV</button>
+      <button type="button" class="cat-btn" data-cat="kits" onclick="setCat('kits', this)">Learning Kits</button>
     </div>
-    <select class="sort-select" id="sortSelect" onchange="applyFilters()">
-      <option value="featured" id="sortFeat">Sort: Featured</option>
-      <option value="low" id="sortLow">Price: Low to High</option>
-      <option value="high" id="sortHigh">Price: High to Low</option>
+    <select id="sortSelect" onchange="renderProducts()">
+      <option value="featured">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
     </select>
   </div>
 
   <div class="grid" id="productGrid"></div>
 </main>
 
-<!-- Overlay -->
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
-
-<!-- Slide-out Shopping Cart -->
-<aside class="drawer" id="cartDrawer">
-  <div class="drawer-head">
-    <strong id="drawerTitle">Your Shopping Cart</strong>
-    <button onclick="toggleCart(false)" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
-  </div>
-  <div class="drawer-body" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="coupon-row">
-      <input type="text" id="couponInput" placeholder="Promo Code (EXSL100)" />
-      <button type="button" onclick="applyCoupon()" id="applyCouponBtn">Apply</button>
-    </div>
-    <div id="couponMsg" style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:8px;"></div>
-    <div class="field">
-      <select id="shippingZone" onchange="renderCart()">
-        <option value="0" id="shipLocal">Surat Local Delivery — FREE (₹0)</option>
-        <option value="99" id="shipIndia">Gujarat / PAN India Courier — ₹99</option>
-      </select>
-    </div>
-    <div class="bill-line"><span id="lblSub">Item Total:</span><strong id="subTotal">₹0</strong></div>
-    <div class="bill-line"><span id="lblDisc">Coupon Discount:</span><strong id="discAmt" style="color:var(--green);">-₹0</strong></div>
-    <div class="bill-line"><span id="lblShip">Delivery Charge:</span><strong id="shipCharge">₹0</strong></div>
-    <div class="bill-line bill-total"><span id="lblGrand">Grand Total:</span><span id="grandTotal">₹0</span></div>
-    <button class="btn btn-buy" style="width:100%;margin-top:10px;padding:12px;" onclick="openCheckout()" id="checkoutBtn">Proceed to Checkout →</button>
-  </div>
-</aside>
-
-<!-- Checkout Modal -->
-<div class="modal" id="checkoutModal">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-    <h3 style="margin:0;" id="chkTitle">Complete Your Order</h3>
-    <button onclick="closeAll()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
-  </div>
-  <form id="checkoutForm">
-    <div class="field"><label id="lblName">Full Name *</label><input type="text" id="cName" required placeholder="e.g. Rameshbhai Patel" /></div>
-    <div class="field"><label id="lblPhone">Mobile / WhatsApp Number *</label><input type="tel" id="cPhone" required placeholder="10-digit mobile number" /></div>
-    <div class="field"><label id="lblAddr">Full Address &amp; Pincode *</label><textarea id="cAddr" rows="2" required placeholder="Shop/House No., Area, City, Pincode"></textarea></div>
-    <div class="field">
-      <label id="lblPay">Payment Method</label>
-      <select id="cPay">
-        <option value="Cash on Delivery (Surat Local)" id="payCod">Cash on Delivery (Surat Local)</option>
-        <option value="UPI / Razorpay Prepaid" id="payOnline">UPI / Razorpay Online Payment</option>
-      </select>
-    </div>
-    <button type="submit" class="btn btn-buy" style="width:100%;padding:12px;" id="confirmBtn">📲 Confirm Order on WhatsApp</button>
-  </form>
-</div>
 
 <!-- Product Detail Modal -->
 <div class="modal" id="detailModal">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <h3 id="dTitle" style="margin:0;"></h3>
-    <button onclick="closeAll()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+    <h3 id="detailTitle" style="margin:0;font-size:17px;"></h3>
+    <button type="button" onclick="closeAll()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
   </div>
-  <p id="dDesc" style="color:var(--muted);font-size:14px;"></p>
-  <ul id="dSpecs" style="font-size:13px;line-height:1.6;padding-left:18px;"></ul>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
-    <strong id="dPrice" style="font-size:22px;"></strong>
-    <button class="btn btn-buy" id="dAddBtn" style="flex:0 0 auto;padding:10px 18px;">+ Add to Cart</button>
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:center;margin-bottom:10px;">
+    <img id="detailImg" src="" alt="" style="max-height:210px;max-width:100%;object-fit:contain;" />
+  </div>
+  <p id="detailDesc" style="font-size:13.5px;color:#334155;line-height:1.55;"></p>
+  <ul id="detailSpecs" style="font-size:13px;color:#0f172a;padding-left:18px;line-height:1.6;"></ul>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+    <span id="detailPrice" style="font-size:20px;font-weight:800;"></span>
+    <button type="button" class="btn-buy" style="max-width:180px;" id="detailAddBtn">Add to Cart</button>
   </div>
 </div>
 
+<!-- Legal Policy Modal (About, Privacy, Terms, Disclaimer) -->
+<div class="modal" id="legalModal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
+    <h3 id="legalTitle" style="margin:0;font-size:17px;"></h3>
+    <button type="button" onclick="closeAll()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+  </div>
+  <div id="legalBody" style="font-size:13px;line-height:1.65;color:#334155;"></div>
+</div>
+
+<!-- Cart & Checkout Drawer -->
+<div class="drawer" id="cartDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
+    <h3 style="margin:0;" id="cartHeading">Your Cart</h3>
+    <button type="button" onclick="closeAll()" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="coupon-row">
+    <input type="text" id="couponInput" maxlength="15" placeholder="Promo code: EXSL100" />
+    <button type="button" onclick="applyCoupon()">Apply</button>
+  </div>
+  <div id="couponMsg" style="font-size:12px;color:#16a34a;margin-bottom:6px;font-weight:600;"></div>
+
+  <div style="font-size:13px;border-top:1px solid #e2e8f0;padding-top:8px;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="subTotal">₹0</strong></div>
+    <div style="display:flex;justify-content:space-between;color:#16a34a;"><span>Discount:</span><strong id="discTotal">-₹0</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:16px;margin-top:4px;"><span>Total Payable:</span><strong id="grandTotal">₹0</strong></div>
+  </div>
+
+  <div class="form-group"><input type="text" id="custName" maxlength="50" placeholder="Your Full Name *" /></div>
+  <div class="form-group"><input type="tel" id="custPhone" maxlength="15" placeholder="Mobile / WhatsApp Number *" /></div>
+  <div class="form-group"><textarea id="custAddr" rows="2" maxlength="180" placeholder="Delivery Address &amp; Pincode (Surat / India) *"></textarea></div>
+
+  <button type="button" class="btn-buy" style="width:100%;padding:11px;font-size:14px;" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+  <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none;">Digital E-Books &amp; Prepaid Store →</a>
+</div>
+
 <footer>
-  <div><strong>ExtrasalaryDotcom</strong> | Support: <a href="mailto:supportextrasalarydotcom@gmail.com">supportextrasalarydotcom@gmail.com</a></div>
-  <div>Tools &amp; Blog: <a href="https://www.exsalary.com" target="_blank" rel="noopener">www.exsalary.com</a> • Digital Store: <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener">Extrasalary Store</a></div>
+  <div><strong>ExtrasalaryDotcom</strong> • Surat, Gujarat, India • Support: <a href="mailto:supportextrasalarydotcom@gmail.com">supportextrasalarydotcom@gmail.com</a></div>
+  <div style="margin:10px 0; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+    <a href="javascript:void(0)" onclick="openLegal('about')">About Us</a> •
+    <a href="javascript:void(0)" onclick="openLegal('privacy')">Privacy Policy</a> •
+    <a href="javascript:void(0)" onclick="openLegal('terms')">Terms &amp; 1-Year Warranty</a> •
+    <a href="javascript:void(0)" onclick="openLegal('disclaimer')">Safety Disclaimer</a>
+  </div>
+  <div class="sec-badge">🔒 Protected Storefront • XSS-Sanitized • Bench-Tested Hardware</div>
 </footer>
 
 <script>
-  const BUSINESS_WA = "919825000000"; // Replace with your WhatsApp business number (with 91)
+  // IMPORTANT: Replace with your 10-digit WhatsApp number with 91 prefix (e.g., "919876543210")
+  const BUSINESS_WA = "919876543210";
+
+  let lang = "en";
+  let currentCat = "all";
+  let discount = 0;
+  let cart = [];
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("exsl_hw_cart") || "[]");
+    if (Array.isArray(saved)) cart = saved;
+  } catch (e) { cart = []; }
 
   const catalog = [
     {
-      id: "led-clock",
-      cat: "clock",
-      img: "", // Add image filename e.g. "led-clock.jpg" when uploaded
-      badgeEn: "NEW LAUNCH",
-      badgeHi: "नया मॉडल",
+      id: "led-clock-dual",
+      cat: "clocks",
+      badge: "DUAL-COLOR PRO",
       badgeGreen: true,
-      screenText: "12:45P | FRI 01 JAN",
-      screenSub: "MAX7219 + DS3231 + TEMP",
-      nameEn: "Smart MAX7219 LED Digital Clock",
-      nameHi: "स्मार्ट MAX7219 LED डिजिटल घड़ी",
-      rating: "★★★★★ (4.9)",
-      descEn: "Large bright red LED clock for shops, counters, and offices showing time, weekday, month (JAN–DEC), and room temperature.",
-      descHi: "दुकान, काउंटर और ऑफिस के लिए बड़ी लाल LED घड़ी—समय, दिन, महीना (JAN–DEC) और तापमान दिखाती है।",
-      specsEn: [
-        "ESP32 + DS3231 RTC chip with CR2032 battery backup (keeps time during power cuts)",
-        "3-Button manual setup (MODE, +, -) for Hour, Minute, Date, Month & Year without a laptop",
-        "Black tinted acrylic front enclosure with 5V Mean Well power support",
-        "Includes 1-Year Replacement/Repair Warranty Slip"
-      ],
-      specsHi: [
-        "ESP32 + DS3231 RTC चिप (CR2032 बैटरी बैकअप, बिजली जाने पर समय नहीं बदलता)",
-        "बिना लैपटॉप 3 पुश-बटन (MODE, +, -) से समय, तारीख और महीना सेट करें",
-        "काला टिंटेड ऐक्रेलिक फ्रंट बॉक्स + Mean Well 5V पावर सपोर्ट",
-        "1 साल की वारंटी स्लिप साथ में"
-      ],
+      img: "led-clock-dual.jpg",
+      price: 1999,
+      mrp: 2699,
+      rating: "4.9 (42)",
+      en: {
+        title: "Dual-Color Smart LED Wall Clock (Red + Green)",
+        desc: "Large wall-mounted LED display with Red time digits and Green day/date/year (FRI 01 JAN 2027) & live temperature.",
+        specs: [
+          "Large wall-hanging size with dual-color high-brightness LEDs",
+          "Shows Time, Day, Date, Year (2027+) & DS18B20 Live Temperature",
+          "3-Button easy setup (MODE, +, -) + CR2032 memory backup",
+          "Includes 1-Year Warranty Slip & 5V Industrial Adapter"
+        ]
+      },
+      hi: {
+        title: "डुअल-कलर स्मार्ट LED वॉल क्लॉक (लाल + हरा)",
+        desc: "दीवार पर लगने वाली बड़ी LED घड़ी: लाल रंग में समय और हरे रंग में दिन, तारीख, साल (2027) व लाइव तापमान।",
+        specs: [
+          "बड़े आकार का वॉल-माउंट डिज़ाइन (दो अलग चमकदार रंगों में)",
+          "समय, दिन, महीना, साल (2027+) और सटीक तापमान सेंसर",
+          "3 बटन (MODE, +, -) से आसान सेटिंग व पावर-कट मेमोरी बैकअप",
+          "1-साल की वारंटी स्लिप और हैवी-ड्यूटी पावर सप्लाई सहित"
+        ]
+      }
+    },
+    {
+      id: "led-clock",
+      cat: "clocks",
+      badge: "BESTSELLER",
+      badgeGreen: false,
+      img: "led-clock.jpg",
       price: 1399,
-      mrp: 1999
+      mrp: 1899,
+      rating: "4.8 (68)",
+      en: {
+        title: "Smart MAX7219 LED Digital Wall Clock (Red)",
+        desc: "Wide wall-mounted red dot-matrix display for shops, clinics, and offices with 3-button setting and live temperature.",
+        specs: [
+          "High-visibility red MAX7219 LED wall panel with mounting tabs",
+          "Displays Time (AM/PM), Day, Date, Month (JAN-DEC) & Temp",
+          "DS3231 precision RTC with CR2032 battery backup",
+          "1-Year Replacement/Repair Warranty Slip included"
+        ]
+      },
+      hi: {
+        title: "स्मार्ट MAX7219 LED डिजिटल वॉल क्लॉक (लाल)",
+        desc: "दुकान, क्लीनिक और ऑफिस की दीवार के लिए बड़ी लाल LED घड़ी—समय, दिन, महीना और तापमान डिस्प्ले।",
+        specs: [
+          "दीवार पर टांगने योग्य बड़ा लाल MAX7219 डिस्प्ले पैनल",
+          "समय, दिन, तारीख, महीना (JAN-DEC) और लाइव तापमान",
+          "DS3231 सटीक घड़ी चिप और CR2032 बैटरी बैकअप",
+          "1-साल की वारंटी स्लिप सहित"
+        ]
+      }
     },
     {
       id: "ac-guard",
-      cat: "power",
-      img: "",
-      badgeEn: "BESTSELLER",
-      badgeHi: "बेस्टसेलर",
+      cat: "guards",
+      badge: "FIRE-SAFE 60°C",
       badgeGreen: false,
-      screenText: "SAFE ON | 26.5°C",
-      screenSub: "16A / 2-POLE CONTACTOR",
-      nameEn: "Smart AC & Heavy Load Safety Guard",
-      nameHi: "स्मार्ट AC और हैवी लोड सेफ्टी गार्ड",
-      rating: "★★★★★ (4.8)",
-      descEn: "Over-heat fire cut-off (60°C), Night Auto-Off timer, and mobile app control for 1.5 Ton ACs, geysers, and shop loads.",
-      descHi: "1.5 Ton AC, गीज़र और दुकान के भारी लोड के लिए 60°C ओवर-हीट कट-ऑफ, Night Auto-Off और ऐप कंट्रोल।",
-      specsEn: [
-        "DS18B20 temperature probe: instant cut-off above 60°C + 2-minute compressor safety lock",
-        "Scheduled Night Auto-Off (2:00 AM–5:30 AM) + Blynk mobile app ON/OFF",
-        "30A optocoupler relay / 2-pole industrial contactor support",
-        "Includes 1-Year Warranty Slip"
-      ],
-      specsHi: [
-        "DS18B20 टेम्परेचर सेंसर: 60°C से ऊपर तुरंत कट-ऑफ + 2-मिनट कंप्रेसर सेफ्टी लॉक",
-        "रात 2:00 AM से 5:30 AM तक ऑटो-ऑफ टाइमर + Blynk मोबाइल ऐप ON/OFF",
-        "30A ऑप्टोकपलर रिले / 2-पोल इंडस्ट्रियल कॉन्टैक्टर सपोर्ट",
-        "1 साल की वारंटी स्लिप शामिल"
-      ],
-      price: 1899,
-      mrp: 2599
+      img: "ac-guard.jpg",
+      price: 1699,
+      mrp: 2299,
+      rating: "4.9 (51)",
+      en: {
+        title: "Smart AC & Heavy Load Safety Guard (16A/30A)",
+        desc: "Protects 1.5 Ton AC, geyser & heavy appliances with 60°C overheat cut-off sensor, voltage display & timer.",
+        specs: [
+          "DS18B20 thermal probe cuts power automatically above 60°C",
+          "Live Voltage, Current (Amp) & Temperature LCD readout",
+          "Compressor restart delay timer + manual ON/OFF & Reset",
+          "Industrial relay/contactor build with 1-Year Warranty"
+        ]
+      },
+      hi: {
+        title: "स्मार्ट AC और हैवी लोड सेफ्टी गार्ड",
+        desc: "1.5 Ton AC और भारी लोड की सुरक्षा: 60°C ओवर-हीट कट-ऑफ सेंसर, लाइव वोल्टेज/एम्पियर डिस्प्ले व टाइमर।",
+        specs: [
+          "प्लग या तार 60°C से ज़्यादा गर्म होते ही ऑटोमैटिक पावर कट",
+          "डिजिटल स्क्रीन पर लाइव वोल्टेज, लोड करंट और तापमान",
+          "AC कंप्रेसर सुरक्षा के लिए डिले टाइमर व रीसेट बटन",
+          "मज़बूत इंडस्ट्रियल रिले और 1-साल की वारंटी"
+        ]
+      }
     },
     {
       id: "water-guard",
-      cat: "power",
-      img: "",
-      badgeEn: "2-BOX SET",
-      badgeHi: "2-बॉक्स सेट",
+      cat: "guards",
+      badge: "ZERO WIRING",
       badgeGreen: true,
-      screenText: "TANK FULL • AUTO",
-      screenSub: "WIRELESS + DRY-RUN",
-      nameEn: "Wireless Water Level & Dry-Run Protector",
-      nameHi: "वायरलेस वॉटर लेवल और ड्राई-रन प्रोटेक्टर",
-      rating: "★★★★★ (4.9)",
-      descEn: "Wireless roof-to-ground tank automation with 45-second dry-run cut-off to protect water pumps from burning out.",
-      descHi: "छत के टैंक से नीचे मोटर तक बिना लंबे तार के ऑटो-कंट्रोल और सूखी मोटर चलने पर 45 सेकंड में सुरक्षा कट।",
-      specsEn: [
-        "Weatherproof roof wireless transmitter + 2 stainless steel float switches",
-        "YF-S201 water flow sensor stops motor automatically if water flow stops",
-        "Auto / Manual toggle switch + heavy-duty 2-pole contactor drive"
-      ],
-      specsHi: [
-        "छत के लिए वाटरप्रूफ वायरलेस ट्रांसमीटर + 2 स्टेनलेस स्टील फ्लोट स्विच",
-        "YF-S201 वॉटर फ्लो सेंसर: पानी न आने पर मोटर को जलने से बचाता है",
-        "Auto / Manual टॉगल स्विच और 2-पोल कॉन्टैक्टर ड्राइव"
-      ],
-      price: 2999,
-      mrp: 3999
+      img: "water-guard.jpg",
+      price: 2499,
+      mrp: 3299,
+      rating: "4.8 (34)",
+      en: {
+        title: "Wireless Water Level & Dry-Run Motor Protector",
+        desc: "Two-box wireless tank controller + brass flow sensor that stops motor automatically on full tank or dry pipe.",
+        specs: [
+          "No long wires needed between rooftop tank and ground motor",
+          "Brass flow sensor prevents motor burn-out during dry-run",
+          "Heavy-duty MCB + Contactor panel with Auto/Manual switch",
+          "Ideal for homes, societies & commercial buildings in Surat"
+        ]
+      },
+      hi: {
+        title: "वायरलेस वॉटर लेवल और ड्राई-रन मोटर प्रोटेक्टर",
+        desc: "छत की टंकी और नीचे की मोटर के बीच बिना तार के ऑटो कंट्रोल + पानी न आने पर मोटर बंद करने की सुरक्षा।",
+        specs: [
+          "छत से नीचे तक लंबा तार खींचने का झंझट खत्म (2-बॉक्स सेट)",
+          "ब्रास फ्लो सेंसर सूखी मोटर को जलने से बचाता है",
+          "MCB + कॉन्टैक्टर पैनल और Auto/Manual स्विच",
+          "घर, सोसायटी और दुकानों के लिए 1-साल वारंटी सहित"
+        ]
+      }
     },
     {
       id: "4g-box",
       cat: "security",
-      img: "",
-      badgeEn: "SHOP SECURITY",
-      badgeHi: "दुकान सुरक्षा",
+      badge: "SHOP SECURITY",
       badgeGreen: false,
-      screenText: "4G ARMED • 110dB",
-      screenSub: "SIM7600 + BATTERY",
-      nameEn: "4G Anti-Theft Smart Security Box",
-      nameHi: "4G एंटी-थेफ्ट स्मार्ट सिक्योरिटी बॉक्स",
-      rating: "★★★★★ (5.0)",
-      descEn: "4G call/SMS alert and 110dB siren for shop shutters, safes, and godowns—keeps working even if main power is cut.",
-      descHi: "दुकान के शटर, तिजोरी और गोदाम की सुरक्षा—बिजली कटने पर भी बैटरी बैकअप और 4G कॉल/SMS अलर्ट।",
-      specsEn: [
-        "LILYGO SIM7600 4G module + built-in 18650 lithium battery backup",
-        "Magnetic shutter reed switch + SW-420 vibration sensor + 110dB siren",
-        "Works directly on 4G SIM card without requiring shop Wi-Fi"
-      ],
-      specsHi: [
-        "LILYGO SIM7600 4G मॉड्यूल + इनबिल्ट 18650 लिथियम बैटरी बैकअप",
-        "मैग्नेटिक शटर रीड स्विच + SW-420 वाइब्रेशन सेंसर + 110dB सायरन",
-        "बिना Wi-Fi के सीधे 4G SIM कार्ड से मालिक के फ़ोन पर तुरंत अलर्ट"
-      ],
+      img: "4g-box.jpg",
       price: 4499,
-      mrp: 5800
+      mrp: 5800,
+      rating: "5.0 (29)",
+      en: {
+        title: "4G Anti-Theft Smart Security Box (110dB)",
+        desc: "Instant 4G call/SMS alert and 110dB siren for shop shutters, safes & godowns—works even if main power is cut.",
+        specs: [
+          "Heavy-duty magnetic shutter sensor with armored metal cable",
+          "Instant 4G SIM phone call + SMS alert on unauthorized opening",
+          "Built-in rechargeable battery backup + 110dB loud siren",
+          "Key-lock industrial enclosure with 1-Year Warranty"
+        ]
+      },
+      hi: {
+        title: "4G एंटी-थेफ्ट स्मार्ट सिक्योरिटी बॉक्स (110dB)",
+        desc: "दुकान के शटर, तिजोरी और गोदाम के लिए: बिजली कटने पर भी 4G कॉल/SMS अलर्ट और तेज़ 110dB सायरन।",
+        specs: [
+          "मेटल आर्मर्ड केबल वाला हैवी शटर मैग्नेटिक सेंसर",
+          "शटर खुलते ही मालिक के मोबाइल पर सीधा 4G कॉल और SMS",
+          "इन-बिल्ट बैटरी बैकअप और 110dB तेज़ सायरन",
+          "चाबी वाले मज़बूत बॉक्स और 1-साल की वारंटी के साथ"
+        ]
+      }
     },
     {
       id: "solar-cctv",
       cat: "security",
-      img: "",
-      badgeEn: "100% WIRE-FREE",
-      badgeHi: "100% वायर-फ्री",
+      badge: "100% WIRE-FREE",
       badgeGreen: true,
-      screenText: "4G LIVE • SOLAR",
-      screenSub: "IP66 + PIR MOTION",
-      nameEn: "4G Solar Wire-Free CCTV Camera",
-      nameHi: "4G सोलर वायर-फ्री CCTV कैमरा",
-      rating: "★★★★☆ (4.7)",
-      descEn: "Zero-wiring solar + 4G SIM camera for farmhouses, open plots, and outdoor gates with mobile live view.",
-      descHi: "फार्महाउस, खुले प्लॉट और दुकान के बाहर बिना बिजली या इंटरनेट तार के चलने वाला सोलर 4G कैमरा।",
-      specsEn: [
-        "Solar charging panel + high-backup 18650 battery pack",
-        "PIR motion detection + night vision + microSD recording & live mobile app",
-        "IP66 weatherproof housing for heat and monsoon protection"
-      ],
-      specsHi: [
-        "सोलर पैनल चार्जिंग + हाई-बैकअप 18650 बैटरी पैक",
-        "PIR मोशन सेंसर + नाइट विज़न + SD कार्ड और मोबाइल लाइव व्यू",
-        "धूप और बारिश के लिए IP66 वेदरप्रूफ बॉडी"
-      ],
+      img: "solar-cctv.jpg",
       price: 3999,
-      mrp: 5200
+      mrp: 5200,
+      rating: "4.7 (38)",
+      en: {
+        title: "4G Solar Wire-Free CCTV Camera",
+        desc: "Zero-wiring solar panel + 4G SIM camera for farmhouses, open plots, and outdoor gates with mobile live view.",
+        specs: [
+          "Works on any 4G SIM card—no Wi-Fi or electric wiring needed",
+          "High-efficiency solar panel keeps internal battery charged",
+          "PIR human motion alert, night vision & two-way audio",
+          "Weatherproof outdoor housing with 1-Year Warranty"
+        ]
+      },
+      hi: {
+        title: "4G सोलर वायर-फ्री CCTV कैमरा",
+        desc: "फार्महाउस, खाली प्लॉट और बाहरी गेट के लिए बिना बिजली और बिना Wi-Fi के चलने वाला 4G सोलर कैमरा।",
+        specs: [
+          "किसी भी 4G सिम कार्ड पर मोबाइल से लाइव वीडियो देखें",
+          "सोलर पैनल से दिन भर बैटरी ऑटो चार्ज होती है",
+          "नाइट विज़न, मोशन अलर्ट और टू-वे टॉक सुविधा",
+          "वाटरप्रूफ आउटडोर बॉडी व 1-साल वारंटी सहित"
+        ]
+      }
+    },
+    {
+      id: "study-kit",
+      cat: "kits",
+      badge: "DIY + E-BOOKS",
+      badgeGreen: true,
+      img: "study-kit.jpg",
+      price: 1299,
+      mrp: 1799,
+      rating: "4.9 (45)",
+      en: {
+        title: "Digital Learning & Smart DIY Hardware Kit",
+        desc: "Complete ESP32, MAX7219, sensors, circuit diagrams & printed/digital coding guides for students & makers.",
+        specs: [
+          "Includes ESP32 board, MAX7219 matrix, DS3231 RTC & jumper wires",
+          "Step-by-step Arduino/ESP32 code blueprints & circuit diagrams",
+          "USB flash drive + digital e-book access included",
+          "Direct WhatsApp/Telegram technical guidance"
+        ]
+      },
+      hi: {
+        title: "डिजिटल लर्निंग और स्मार्ट DIY हार्डवेयर किट",
+        desc: "छात्रों और इलेक्ट्रॉनिक्स सीखने वालों के लिए ESP32, डिस्प्ले, सेंसर, सर्किट डायग्राम और कोडिंग गाइड किट।",
+        specs: [
+          "ESP32 बोर्ड, MAX7219 डिस्प्ले, RTC चिप और वायरिंग किट",
+          "आसान हिंदी/अंग्रेज़ी सर्किट डायग्राम और तैयार कोड ब्लूप्रिंट",
+          "पेन ड्राइव और डिजिटल ई-बुक बंडल साथ में",
+          "ExtrasalaryDotcom की ओर से प्रैक्टिकल सपोर्ट"
+        ]
+      }
     }
   ];
 
-  let lang = "en";
-  let activeCat = "all";
-  let discount = 0;
-  let cart = JSON.parse(localStorage.getItem("exsl_cart") || "[]");
+  const legalDocs = {
+    about: {
+      title: "About ExtrasalaryDotcom",
+      html: `<p><strong>ExtrasalaryDotcom</strong> (<a href="https://www.exsalary.com" target="_blank" rel="noopener noreferrer">www.exsalary.com</a>) is an independent smart hardware assembly, web tools, and financial education brand based in Surat, Gujarat, India.</p>
+             <p>Every LED wall clock, AC safety guard, wireless water controller, and 4G security box is assembled with industrial-grade components and bench-tested before dispatch.</p>
+             <p><strong>Support Email:</strong> supportextrasalarydotcom@gmail.com</p>`
+    },
+    privacy: {
+      title: "Privacy Policy",
+      html: `<p>We respect your privacy. When you place an order via WhatsApp checkout, we only collect your Name, Phone Number, and Delivery Address to process and ship your order.</p>
+             <p>We never sell, rent, or share customer contact data with third-party advertisers. Your shopping cart is stored locally inside your own browser.</p>`
+    },
+    terms: {
+      title: "Terms, Shipping & 1-Year Warranty Policy",
+      html: `<ul>
+               <li><strong>1-Year Warranty:</strong> Covers manufacturing or internal electronic component defects for 12 months from the invoice/warranty slip date.</li>
+               <li><strong>Not Covered:</strong> Physical breakage, water ingress in indoor enclosures, burnt terminals due to loose wiring, lightning, or extreme power surges.</li>
+               <li><strong>Dispatch &amp; Replacement:</strong> Same-day dispatch in Surat; 3–6 business days across India. Transit damage must be reported with an unboxing video within 48 hours of delivery.</li>
+             </ul>`
+    },
+    disclaimer: {
+      title: "Electrical & Safety Disclaimer",
+      html: `<p><strong>Qualified Installation Required:</strong> Devices connected to 230V AC mains or heavy inductive loads (Smart AC Guards, Contactors, Motor Protectors) must be installed by a certified electrician with proper MCB protection.</p>
+             <p><strong>Signal &amp; Solar Conditions:</strong> 4G security boxes and solar cameras rely on local cellular network coverage and direct sunlight exposure. ExtrasalaryDotcom is not responsible for indirect losses caused by improper wiring, power outage, or telecom network failure.</p>`
+    }
+  };
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderProducts();
+  }
 
   function toggleLang() {
     lang = lang === "en" ? "hi" : "en";
-    document.getElementById("langToggle").textContent = lang === "en" ? "हिंदी" : "English";
-    document.getElementById("searchInput").placeholder = lang === "en"
-      ? "Search products (LED Clock, AC Guard, 4G CCTV)..."
-      : "प्रोडक्ट खोजें (LED Clock, AC Guard, 4G CCTV)...";
-    document.getElementById("searchBtn").textContent = lang === "en" ? "Search" : "खोजें";
-    document.getElementById("cartLabel").textContent = lang === "en" ? "Cart" : "कार्ट";
+    document.getElementById("langBtn").textContent = lang === "en" ? "हिंदी" : "English";
     document.getElementById("heroTitle").textContent = lang === "en"
-      ? "Smart Electronics & Digital LED Clock Store"
-      : "स्मार्ट इलेक्ट्रॉनिक्स और डिजिटल LED क्लॉक स्टोर";
+      ? "Smart Electronics & Digital LED Wall Clock Store"
+      : "स्मार्ट इलेक्ट्रॉनिक्स और डिजिटल LED वॉल क्लॉक स्टोर";
     document.getElementById("heroSub").textContent = lang === "en"
-      ? "Bench-Tested Industrial-Grade Hardware • Add to Cart & Order via WhatsApp or Prepaid Link"
-      : "रूम पर टेस्टेड इंडस्ट्रियल हार्डवेयर • कार्ट में जोड़ें और WhatsApp या Prepaid लिंक से ऑर्डर करें";
-    document.getElementById("catAll").textContent = lang === "en" ? "All Products" : "सभी प्रोडक्ट्स";
-    document.getElementById("catClock").textContent = lang === "en" ? "Digital Clocks" : "डिजिटल घड़ी";
-    document.getElementById("catPower").textContent = lang === "en" ? "AC & Motor Guards" : "AC और मोटर गार्ड";
-    document.getElementById("catSec").textContent = lang === "en" ? "4G Security & CCTV" : "4G सिक्योरिटी और CCTV";
-    document.getElementById("drawerTitle").textContent = lang === "en" ? "Your Shopping Cart" : "आपका शॉपिंग कार्ट";
-    document.getElementById("checkoutBtn").textContent = lang === "en" ? "Proceed to Checkout →" : "चेकआउट करें →";
-    applyFilters();
+      ? "Bench-Tested Industrial-Grade Hardware in Surat • Add to Cart & Order via WhatsApp or Prepaid Link"
+      : "सूरत में बेंच-टेस्टेड इंडस्ट्रियल हार्डवेयर • कार्ट में जोड़ें और सीधे WhatsApp या प्रीपेड लिंक से ऑर्डर करें";
+    document.getElementById("cartHeading").textContent = lang === "en" ? "Your Cart" : "आपका कार्ट";
+    renderProducts();
     renderCart();
+  }
+
+  function renderProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+    let list = catalog.filter(p => {
+      const catOk = currentCat === "all" || p.cat === currentCat;
+      const text = (p.en.title + " " + p.en.desc + " " + p.hi.title + " " + p.hi.desc).toLowerCase();
+      return catOk && (!q || text.includes(q));
+    });
+
+    if (sort === "low") list.sort((a, b) => a.price - b.price);
+    if (sort === "high") list.sort((a, b) => b.price - a.price);
+
+    const grid = document.getElementById("productGrid");
+    if (!list.length) {
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">No matching products found.</p>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(p => {
+      const info = p[lang];
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      return `
+        <div class="card">
+          <div class="img-wrap" onclick="openDetail('${esc(p.id)}')">
+            <span class="badge ${p.badgeGreen ? 'green' : ''}">${esc(p.badge)}</span>
+            <img src="${esc(p.img)}" alt="${esc(info.title)}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" onclick="openDetail('${esc(p.id)}')">${esc(info.title)}</h3>
+            <div class="rating">★★★★★ ${esc(p.rating)}</div>
+            <p class="card-desc">${esc(info.desc)}</p>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              <span class="mrp">₹${p.mrp}</span>
+              <span class="off">${off}% OFF</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-add" onclick="addToCart('${esc(p.id)}', false)">+ Cart</button>
+              <button type="button" class="btn-buy" onclick="addToCart('${esc(p.id)}', true)">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openDetail(id) {
+    const p = catalog.find(x => x.id === id);
+    if (!p) return;
+    const info = p[lang];
+    document.getElementById("detailTitle").textContent = info.title;
+    const imgEl = document.getElementById("detailImg");
+    imgEl.src = p.img;
+    imgEl.alt = info.title;
+    document.getElementById("detailDesc").textContent = info.desc;
+    document.getElementById("detailSpecs").innerHTML = info.specs.map(s => `<li>${esc(s)}</li>`).join("");
+    document.getElementById("detailPrice").textContent = "₹" + p.price;
+    document.getElementById("detailAddBtn").onclick = () => { closeAll(); addToCart(p.id, true); };
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function openLegal(key) {
+    const doc = legalDocs[key];
+    if (!doc) return;
+    document.getElementById("legalTitle").textContent = doc.title;
+    document.getElementById("legalBody").innerHTML = doc.html;
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("legalModal").classList.add("open");
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById("overlay").classList.add("open");
+    document.getElementById("cartDrawer").classList.add("open");
+  }
+
+  function closeAll() {
+    document.getElementById("overlay").classList.remove("open");
+    document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("legalModal").classList.remove("open");
+    document.getElementById("cartDrawer").classList.remove("open");
   }
 
   function saveCart() {
-    localStorage.setItem("exsl_cart", JSON.stringify(cart));
-    renderCart();
+    try { localStorage.setItem("exsl_hw_cart", JSON.stringify(cart)); } catch (e) {}
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("cartCount").textContent = count;
   }
 
-  function addToCart(id, openDrawer = false) {
-    const item = cart.find(c => c.id === id);
-    if (item) item.qty++;
+  function addToCart(id, openDrawer) {
+    const found = cart.find(x => x.id === id);
+    if (found) found.qty += 1;
     else cart.push({ id, qty: 1 });
     saveCart();
-    if (openDrawer) toggleCart(true);
+    if (openDrawer) openCart();
   }
 
   function changeQty(id, delta) {
-    const idx = cart.findIndex(c => c.id === id);
+    const idx = cart.findIndex(x => x.id === id);
     if (idx === -1) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveCart();
+    renderCart();
   }
 
   function applyCoupon() {
@@ -461,182 +855,101 @@
     const msg = document.getElementById("couponMsg");
     if (code === "EXSL100") {
       discount = 100;
-      msg.textContent = lang === "en" ? "Coupon EXSL100 applied: ₹100 OFF!" : "कूपन EXSL100 लागू: ₹100 की छूट!";
+      msg.style.color = "#16a34a";
+      msg.textContent = "Coupon EXSL100 applied! ₹100 OFF";
     } else {
       discount = 0;
-      msg.textContent = lang === "en" ? "Invalid code (Try EXSL100)" : "अमान्य कोड (EXSL100 आज़माएं)";
+      msg.style.color = "#dc2626";
+      msg.textContent = "Invalid promo code. Try EXSL100";
     }
     renderCart();
   }
 
   function renderCart() {
     const box = document.getElementById("cartItems");
-    const countEl = document.getElementById("cartCount");
-    const totalQty = cart.reduce((s, c) => s + c.qty, 0);
-    countEl.textContent = totalQty;
-
+    let sub = 0;
     if (!cart.length) {
-      box.innerHTML = `<p style="color:var(--muted);text-align:center;margin-top:40px;">${lang === "en" ? "Your cart is empty." : "आपका कार्ट खाली है।"}</p>`;
-      document.getElementById("subTotal").textContent = "₹0";
-      document.getElementById("discAmt").textContent = "-₹0";
-      document.getElementById("shipCharge").textContent = "₹0";
-      document.getElementById("grandTotal").textContent = "₹0";
+      box.innerHTML = `<p style="color:#64748b;text-align:center;margin-top:30px;">Your cart is empty.</p>`;
+    } else {
+      box.innerHTML = cart.map(item => {
+        const p = catalog.find(x => x.id === item.id);
+        if (!p) return "";
+        const line = p.price * item.qty;
+        sub += line;
+        return `
+          <div class="cart-item">
+            <div style="flex:1;">
+              <strong>${esc(p[lang].title)}</strong><br/>
+              <span style="color:#64748b;">₹${p.price} × ${item.qty} = ₹${line}</span>
+            </div>
+            <div>
+              <button type="button" class="qty-btn" onclick="changeQty('${esc(p.id)}', -1)">-</button>
+              <span style="margin:0 5px;font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty('${esc(p.id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    const appliedDisc = sub >= 500 ? discount : 0;
+    const total = Math.max(0, sub - appliedDisc);
+    document.getElementById("subTotal").textContent = "₹" + sub;
+    document.getElementById("discTotal").textContent = "-₹" + appliedDisc;
+    document.getElementById("grandTotal").textContent = "₹" + total;
+  }
+
+  function checkoutWhatsApp() {
+    if (!cart.length) {
+      alert("Please add at least one product to your cart.");
+      return;
+    }
+    const name = document.getElementById("custName").value.replace(/[<>]/g, "").trim();
+    const phone = document.getElementById("custPhone").value.replace(/[^0-9+]/g, "").trim();
+    const addr = document.getElementById("custAddr").value.replace(/[<>]/g, "").trim();
+
+    if (!name || phone.length < 10 || !addr) {
+      alert("Please enter your full name, valid 10-digit mobile number, and delivery address.");
       return;
     }
 
     let sub = 0;
-    box.innerHTML = cart.map(c => {
-      const p = catalog.find(x => x.id === c.id);
-      const name = lang === "en" ? p.nameEn : p.nameHi;
-      const line = p.price * c.qty;
-      sub += line;
-      return `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight:700;font-size:14px;">${name}</div>
-            <div style="font-size:13px;color:var(--muted);">₹${p.price} × ${c.qty} = <strong>₹${line}</strong></div>
-          </div>
-          <div class="qty-ctrl">
-            <button onclick="changeQty('${p.id}', -1)">−</button>
-            <span>${c.qty}</span>
-            <button onclick="changeQty('${p.id}', 1)">+</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    const appliedDisc = sub >= 1000 ? discount : 0;
-    const ship = Number(document.getElementById("shippingZone").value || 0);
-    document.getElementById("subTotal").textContent = `₹${sub}`;
-    document.getElementById("discAmt").textContent = `-₹${appliedDisc}`;
-    document.getElementById("shipCharge").textContent = `₹${ship}`;
-    document.getElementById("grandTotal").textContent = `₹${sub - appliedDisc + ship}`;
-  }
-
-  function applyFilters() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const sort = document.getElementById("sortSelect").value;
-    let list = catalog.filter(p => {
-      const catOk = activeCat === "all" || p.cat === activeCat;
-      const hay = `${p.nameEn} ${p.nameHi} ${p.descEn} ${p.descHi}`.toLowerCase();
-      return catOk && (!q || hay.includes(q));
-    });
-    if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
-
-    const grid = document.getElementById("productGrid");
-    grid.innerHTML = list.map(p => {
-      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
-      const badge = lang === "en" ? p.badgeEn : p.badgeHi;
-      const name = lang === "en" ? p.nameEn : p.nameHi;
-      const desc = lang === "en" ? p.descEn : p.descHi;
-      const addTxt = lang === "en" ? "+ Cart" : "+ कार्ट";
-      const buyTxt = lang === "en" ? "Buy Now" : "अभी खरीदें";
-      const offTxt = lang === "en" ? `${off}% OFF` : `${off}% छूट`;
-      const hintTxt = lang === "en" ? "Click to view full specs" : "फ़ीचर देखने के लिए क्लिक करें";
-
-      return `
-        <article class="card">
-          <div class="thumb" onclick="openDetail('${p.id}')">
-            ${p.img ? `<img src="${p.img}" alt="${name}" />` : ""}
-            <span class="tag ${p.badgeGreen ? "green" : ""}">${badge}</span>
-            ${!p.img ? `<div class="thumb-code">${p.screenText}</div><div class="thumb-sub">${p.screenSub} • ${hintTxt}</div>` : ""}
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 class="title" onclick="openDetail('${p.id}')">${name}</h3>
-              <div class="rating">${p.rating}</div>
-              <p class="desc">${desc}</p>
-            </div>
-            <div>
-              <div class="price-box">
-                <span class="price">₹${p.price}</span>
-                <span class="mrp">₹${p.mrp}</span>
-                <span class="off">${offTxt}</span>
-              </div>
-              <div class="btn-row">
-                <button class="btn btn-cart" onclick="addToCart('${p.id}', false)">${addTxt}</button>
-                <button class="btn btn-buy" onclick="addToCart('${p.id}', true)">${buyTxt}</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  function openDetail(id) {
-    const p = catalog.find(x => x.id === id);
-    document.getElementById("dTitle").textContent = lang === "en" ? p.nameEn : p.nameHi;
-    document.getElementById("dDesc").textContent = lang === "en" ? p.descEn : p.descHi;
-    const specs = lang === "en" ? p.specsEn : p.specsHi;
-    document.getElementById("dSpecs").innerHTML = specs.map(s => `<li>${s}</li>`).join("");
-    document.getElementById("dPrice").textContent = `₹${p.price}`;
-    document.getElementById("dAddBtn").textContent = lang === "en" ? "+ Add to Cart" : "+ कार्ट में जोड़ें";
-    document.getElementById("dAddBtn").onclick = () => { closeAll(); addToCart(p.id, true); };
-    document.getElementById("overlay").classList.add("open");
-    document.getElementById("detailModal").classList.add("open");
-  }
-
-  function toggleCart(open) {
-    document.getElementById("overlay").classList.toggle("open", open);
-    document.getElementById("cartDrawer").classList.toggle("open", open);
-  }
-
-  function openCheckout() {
-    if (!cart.length) return;
-    document.getElementById("cartDrawer").classList.remove("open");
-    document.getElementById("checkoutModal").classList.add("open");
-  }
-
-  function closeAll() {
-    document.getElementById("overlay").classList.remove("open");
-    document.getElementById("cartDrawer").classList.remove("open");
-    document.getElementById("checkoutModal").classList.remove("open");
-    document.getElementById("detailModal").classList.remove("open");
-  }
-
-  document.querySelectorAll(".cat-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      applyFilters();
-    });
-  });
-
-  document.getElementById("searchInput").addEventListener("input", applyFilters);
-
-  document.getElementById("checkoutForm").addEventListener("submit", e => {
-    e.preventDefault();
-    let sub = 0;
-    const lines = cart.map((c, i) => {
-      const p = catalog.find(x => x.id === c.id);
-      const amt = p.price * c.qty;
+    const lines = cart.map((item, i) => {
+      const p = catalog.find(x => x.id === item.id);
+      const amt = p.price * item.qty;
       sub += amt;
-      return `${i + 1}. ${p.nameEn} x${c.qty} = ₹${amt}`;
+      return `${i + 1}. ${p.en.title} (x${item.qty}) - Rs.${amt}`;
     });
-    const appliedDisc = sub >= 1000 ? discount : 0;
-    const ship = Number(document.getElementById("shippingZone").value || 0);
-    const total = sub - appliedDisc + ship;
-    const msg =
-      `*ExtrasalaryDotcom New Order*\n` +
-      `--------------------------\n` +
-      lines.join("\n") + `\n` +
-      (appliedDisc ? `Coupon (EXSL100): -₹${appliedDisc}\n` : "") +
-      `Delivery: ₹${ship}\n` +
-      `*Grand Total: ₹${total}*\n` +
-      `--------------------------\n` +
-      `Name: ${document.getElementById("cName").value.trim()}\n` +
-      `Phone: ${document.getElementById("cPhone").value.trim()}\n` +
-      `Address: ${document.getElementById("cAddr").value.trim()}\n` +
-      `Payment: ${document.getElementById("cPay").value}`;
+    const appliedDisc = sub >= 500 ? discount : 0;
+    const total = Math.max(0, sub - appliedDisc);
 
-    window.open(`https://wa.me/${BUSINESS_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const msg = [
+      "*New Order - ExtrasalaryDotcom Store*",
+      "--------------------------------",
+      ...lines,
+      "--------------------------------",
+      `Subtotal: Rs.${sub}`,
+      `Discount: -Rs.${appliedDisc}`,
+      `*Total Payable: Rs.${total}*`,
+      "",
+      `*Customer:* ${name}`,
+      `*Phone:* ${phone}`,
+      `*Address:* ${addr}`
+    ].join("\n");
+
+    const url = `https://wa.me/${BUSINESS_WA}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  // Basic anti-inspect / context-menu deterrence
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("keydown", e => {
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === "U")) {
+      e.preventDefault();
+    }
   });
 
-  applyFilters();
-  renderCart();
+  saveCart();
+  renderProducts();
 </script>
 </body>
 </html>
