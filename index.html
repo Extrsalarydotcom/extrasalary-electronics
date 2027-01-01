@@ -7,7 +7,7 @@
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'self';" />
-  <title>ExtrasalaryDotcom Store — Smart Electronics Store </title>
+  <title>ExtrasalaryDotcom  — Smart Electronics Store </title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -372,7 +372,7 @@
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle">ExtrasalaryDotcom Store — Smart Electronics Store</h1>
+  <h1 id="heroTitle">ExtrasalaryDotcom  — Smart Electronics Store</h1>
   <p id="heroSub">Bench-Tested Industrial-Grade Hardware in Surat • Add to Cart &amp; Order via WhatsApp or Prepaid Link</p>
 </section>
 
@@ -462,7 +462,25 @@
   </div>
   <div class="sec-badge">🔒 Protected Storefront • XSS-Sanitized • Bench-Tested Hardware</div>
 </footer>
-
+  function updateDealTimers() {
+  const now = Date.now();
+  document.querySelectorAll(".deal-clock").forEach(el => {
+    const end = Number(el.dataset.end || 0);
+    const wrap = el.closest(".deal-timer");
+    if (!end || now >= end) {
+      if (wrap) wrap.style.display = "none";
+      return;
+    }
+    let diff = end - now;
+    const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+    diff %= 3600000;
+    const m = String(Math.floor(diff / 60000)).padStart(2, "0");
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    el.textContent = `${h}h : ${m}m : ${s}s`;
+  });
+}
+setInterval(updateDealTimers, 1000);
+updateDealTimers();
 <script>
   // IMPORTANT: Replace with your 10-digit WhatsApp number with 91 prefix (e.g., "919876543210")
   const BUSINESS_WA = "917265966780";
@@ -574,6 +592,7 @@
       badge: "ZERO WIRING",
       badgeGreen: true,
       img: "water-guard.png",
+      dealEnd: new Date("2027-01-03T23:59:59+05:30").getTime(),
       price: 2499,
       mrp: 3299,
       rating: "4.8 (34)",
@@ -774,6 +793,7 @@
           <div class="card-body">
             <h3 class="card-title" onclick="openDetail('${esc(p.id)}')">${esc(info.title)}</h3>
             <div class="rating">★★★★★ ${esc(p.rating)}</div>
+            ${p.dealEnd ? `<div class="deal-timer"><span class="deal-dot"></span><span class="deal-clock" data-end="${Number(p.dealEnd)}">00h : 00m : 00s</span></div>` : ""}
             <p class="card-desc">${esc(info.desc)}</p>
             <div class="price-row">
               <span class="price">₹${p.price}</span>
@@ -951,6 +971,26 @@
 
   saveCart();
   renderProducts();
+  .deal-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.deal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dc2626;
+}
+  
 </script>
 </body>
 </html>
