@@ -7,7 +7,7 @@
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'self';" />
-  <title>ExtrasalaryDotcom  — Smart Electronics Store </title>
+  <title>ExtrasalaryDotcom — Smart Electronics Store</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -223,6 +223,26 @@
       cursor: pointer;
     }
     .rating { font-size: 12px; color: #f59e0b; margin-bottom: 6px; font-weight: 700; }
+    .deal-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+      width: fit-content;
+    }
+    .deal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dc2626;
+    }
     .card-desc {
       font-size: 12.5px;
       color: var(--muted);
@@ -372,7 +392,7 @@
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle">ExtrasalaryDotcom  — Smart Electronics Store</h1>
+  <h1 id="heroTitle">ExtrasalaryDotcom Digital &amp; Smart Electronics Store</h1>
   <p id="heroSub">Bench-Tested Industrial-Grade Hardware in Surat • Add to Cart &amp; Order via WhatsApp or Prepaid Link</p>
 </section>
 
@@ -448,8 +468,10 @@
   <div class="form-group"><textarea id="custAddr" rows="2" maxlength="180" placeholder="Delivery Address &amp; Pincode (Surat / India) *"></textarea></div>
 
   <button type="button" class="btn-buy" style="width:100%;padding:11px;font-size:14px;" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
-  <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none;">Digital E-Books &amp; Store →</a>
-  <a href="https://extrsalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none;">Digital E-Books &amp; Prepaid Store →</a>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;text-align:center;">
+    <a href="https://extrasalarydotcom.github.io/Extrasalary-store/" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;color:#0284c7;font-weight:700;text-decoration:none;">Digital E-Books &amp; Prepaid Store →</a>
+    <a href="https://www.exsalary.com" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;color:#16a34a;font-weight:700;text-decoration:none;">Main Blog &amp; Calculators (exsalary.com) →</a>
+  </div>
 </div>
 
 <footer>
@@ -462,27 +484,8 @@
   </div>
   <div class="sec-badge">🔒 Protected Storefront • XSS-Sanitized • Bench-Tested Hardware</div>
 </footer>
-  function updateDealTimers() {
-  const now = Date.now();
-  document.querySelectorAll(".deal-clock").forEach(el => {
-    const end = Number(el.dataset.end || 0);
-    const wrap = el.closest(".deal-timer");
-    if (!end || now >= end) {
-      if (wrap) wrap.style.display = "none";
-      return;
-    }
-    let diff = end - now;
-    const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-    diff %= 3600000;
-    const m = String(Math.floor(diff / 60000)).padStart(2, "0");
-    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-    el.textContent = `${h}h : ${m}m : ${s}s`;
-  });
-}
-setInterval(updateDealTimers, 1000);
-updateDealTimers();
+
 <script>
-  // IMPORTANT: Replace with your 10-digit WhatsApp number with 91 prefix (e.g., "919876543210")
   const BUSINESS_WA = "917265966780";
 
   let lang = "en";
@@ -808,6 +811,7 @@ updateDealTimers();
         </div>
       `;
     }).join("");
+    updateDealTimers();
   }
 
   function openDetail(id) {
@@ -961,6 +965,24 @@ updateDealTimers();
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  function updateDealTimers() {
+    const now = Date.now();
+    document.querySelectorAll(".deal-clock").forEach(el => {
+      const end = Number(el.dataset.end || 0);
+      const wrap = el.closest(".deal-timer");
+      if (!end || now >= end) {
+        if (wrap) wrap.style.display = "none";
+        return;
+      }
+      let diff = end - now;
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      diff %= 3600000;
+      const m = String(Math.floor(diff / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      el.textContent = `${h}h : ${m}m : ${s}s`;
+    });
+  }
+
   // Basic anti-inspect / context-menu deterrence
   document.addEventListener("contextmenu", e => e.preventDefault());
   document.addEventListener("keydown", e => {
@@ -971,26 +993,7 @@ updateDealTimers();
 
   saveCart();
   renderProducts();
-  .deal-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #fee2e2;
-  color: #dc2626;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 8px;
-  font-variant-numeric: tabular-nums;
-}
-.deal-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #dc2626;
-}
-  
+  setInterval(updateDealTimers, 1000);
 </script>
 </body>
 </html>
